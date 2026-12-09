@@ -1,0 +1,98 @@
+Rebuild your project environment
+Step 1: Open your project in VS Code
+
+1.1 Open VS Code.
+
+1.2 Click File → Open Folder, select E:\Data Engineering, and click Select Folder.
+
+1.3 If it asks Do you trust the authors, click Yes, I trust the authors.
+
+1.4 Press Ctrl+Shift+X, search for and install these (click Install on each):
+
+Python (Microsoft)
+Pylance
+Jupyter
+GitLens (optional)
+Step 2: Open the terminal and check the folder
+
+2.1 Press Ctrl+` (the key under Esc) to open the terminal.
+
+2.2 Run:
+
+pwd
+
+Check: it shows E:\Data Engineering. If not, run cd "E:\Data Engineering".
+
+2.3 Check that the old environment is gone:
+
+dir -Force .venv
+
+If it lists files, the old .venv is still there. Close VS Code, delete the .venv folder in File Explorer, reopen VS Code, and continue. If it says the path doesn't exist, that's good.
+
+Step 3: Create the virtual environment
+
+3.1
+
+python --version
+
+Check: Python 3.12.10. If VS Code was open before the Python install, it may show an old version. In that case close and reopen VS Code.
+
+3.2
+
+python -m venv .venv
+
+This takes a few seconds and prints nothing.
+
+3.3 Activate it:
+
+.venv\Scripts\activate
+
+Check: the prompt now starts with (.venv).
+
+If PowerShell says running scripts is disabled, run this once, then repeat 3.3:
+
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+
+Type Y and press Enter if it asks.
+
+3.4 Update pip:
+
+python -m pip install --upgrade pip
+Step 4: Select the interpreter
+
+4.1 Press Ctrl+Shift+P, type Python: Select Interpreter, and press Enter.
+
+4.2 Choose the entry that shows .venv and 3.12.10. If it's not listed, click Enter interpreter path..., then Find..., and select E:\Data Engineering\.venv\Scripts\python.exe.
+
+Check: the bottom-right status bar shows .venv (3.12.10).
+
+Step 5: Install the starter packages
+
+With (.venv) showing in the prompt, run:
+
+pip install pandas numpy jupyter psycopg2-binary sqlalchemy pytest
+
+It takes a few minutes. Then save the list:
+
+pip freeze > requirements.txt
+
+Check: a requirements.txt file appears in the Explorer.
+
+Step 6: Test everything
+
+Create a file Python\Basics\env_test.py with:
+
+python
+import sys
+import pandas as pd
+import numpy as np
+import psycopg2
+
+print("Python:", sys.version.split()[0])
+print("pandas:", pd.__version__)
+print("numpy:", np.__version__)
+print("psycopg2:", psycopg2.__version__)
+
+Run it:
+
+python Python\Basics\env_test.py

@@ -1,0 +1,126 @@
+Part 1: Clean up, create folders, install VS Code
+
+Do these in order. Tick each check before moving on.
+
+Step 0: Remove the old installs
+
+0.1 Open control Panel
+
+0.2 Un-install the python , git,vscode , delete the Old folder
+
+0.3 Restart the PC
+
+---------------------------------------------------------------------------------------------
+
+Step 1: Create the folders
+
+1.1 Open File Explorer and go to Local Disk (E:).
+
+1.2 Right-click an empty area, choose New, then Folder, and name it Tools.
+
+1.3 Open Tools. Create a folder inside it named Installers.
+
+Check: you have E:\Tools\Installers.
+
+----------------------------------------------------------------------------------------------
+
+Step 2: Install VS Code
+
+2.1 Open your browser and go to code.visualstudio.com.
+
+2.2 Click Download for Windows. When the browser asks where to save, choose E:\Tools\Installers.
+
+2.3 Open E:\Tools\Installers and double-click the VS Code setup file. Approve the prompt if Windows asks.
+
+2.4 Choose I accept the agreement, then Next.
+
+2.5 On Select Destination Location, click Browse..., select E:\Tools, click Make New Folder, name it VSCode, and click OK. It should read E:\Tools\VSCode. Click Next.
+
+2.6 On Select Start Menu Folder, leave the default and click Next.
+
+2.7 On Select Additional Tasks, tick:
+
+Add "Open with Code" action to Windows Explorer file context menu
+Add "Open with Code" action to Windows Explorer directory context menu
+Register Code as an editor for supported file types
+Add to PATH
+
+2.8 Click Next, then Install, then Finish.
+
+2.9 Verify:
+
+Press the Windows key, type cmd, and press Enter.
+Type code --version and press Enter.
+
+out put look this  -
+
+C:\Users\prave>code --version
+1.149.0
+fd90a6deb021003d28f232fd2199a70348aa3d28
+x64
+
+Check: it prints a version number and some letters and numbers. If it says "not recognized", the PATH box was not ticked. Run the installer again and tick it.
+
+Where VS Code lives, and where your work lives
+What	Location
+The VS Code program	E:\Tools\VSCode (you never open this folder)
+Your project	E:\Data Engineering
+
+To start work: open VS Code, click File → Open Folder, select E:\Data Engineering, and click Select Folder.
+
+
+--------------------------------------------------------------------------------------------------------------------------------------
+
+
+Part 2: Install Python 3.12
+Step 3: Download Python
+
+3.1 Open your browser and go to python.org/downloads/windows.
+
+3.2 Find the latest Python 3.12.x release (a 3.12.x number, not 3.13 or 3.14). Under it, click Windows installer (64-bit).
+
+3.3 When the browser asks where to save, choose E:\Tools\Installers.
+
+Step 4: Run the installer
+
+4.1 Open E:\Tools\Installers and double-click the Python setup file.
+
+4.2 On the first screen, at the bottom:
+
+Tick Use admin privileges when installing py.exe
+Tick Add python.exe to PATH (do not skip this)
+
+4.3 Click Customize installation. Do not click "Install Now".
+
+4.4 On Optional Features, leave everything ticked (pip, py launcher, and so on) and click Next.
+
+4.5 On Advanced Options:
+
+Tick Install Python for all users
+Tick Add Python to environment variables
+Tick Precompile standard library
+Under Customize install location, click Browse and set E:\Tools\Python312. Use Make New Folder if needed.
+
+4.6 Click Install and approve the Windows prompt.
+
+4.7 On the final screen, click Disable path length limit, approve the prompt, then click Close.
+
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Step 5: Verify
+
+5.1 Close every Command Prompt window, then open a new one (Windows key, type cmd, Enter).
+
+5.2 Run these one at a time:
+
+python --version
+pip --version
+where python
+
+Check:
+
+python --version prints Python 3.12.x
+pip --version shows a path starting with E:\Tools\Python312
+where python lists a path starting with E:\Tools\Python312
