@@ -1,0 +1,199 @@
+ Install Git
+Step 1: Download
+
+1.1 Go to https://git-scm.com/download/win
+
+1.2 Click Click here to download (or 64-bit Git for Windows Setup). Save it to E:\Tools\Installers.
+
+Step 2: Run the installer
+
+Double-click the file and approve the prompt. Then go screen by screen:
+
+#	Screen	What to do
+
+1	License	Click Next
+
+2	Select Destination Location	--   Click in the box, press Ctrl+A, type E:\Tools\Git, click Next. Don't use Browse.
+
+3	Select Components	--  Leave the defaults, click Next
+
+4	Start Menu Folder	--  Leave the default, click Next
+
+5	Default editor	 --  Choose Use Visual Studio Code as Git's default editor, click Next
+
+6	Initial branch name	--  Choose Override the default branch name, type main, click Next
+
+7	PATH environment	--   Choose Git from the command line and also from 3rd-party software (the middle option), click Next
+
+8	SSH executable	--   Choose Use bundled OpenSSH, click Next
+
+9	HTTPS transport	   --   Choose Use the OpenSSL library, click Next
+
+10	Line endings	--   Choose Checkout Windows-style, commit Unix-style line endings, click Next
+
+11	Terminal emulator	--   Choose Use MinTTY, click Next
+
+12	git pull behavior	--    Choose the default (Fast-forward or merge), click Next
+
+13	Credential helper	--    Choose Git Credential Manager, click Next
+
+14	Extra options	  --  Leave the defaults, click Next
+
+15	Experimental options	  --   Leave all unticked, click Install
+
+2.1 Wait for the install to finish.
+
+2.2 On the last screen, untick "View Release Notes", then click Finish.
+
+Step 3: Verify
+
+3.1 Close all Command Prompt windows and open a new one.
+
+3.2 Run:
+
+git --version
+where git
+
+Check:
+
+git --version prints something like git version 2.x.x.windows.x
+where git shows a path starting with E:\Tools\Git
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Part 4: Install PostgreSQL
+Step 1: Download
+
+1.1 Go to https://www.postgresql.org/download/windows/
+
+1.2 Click Download the installer (the EDB link). On the EDB page, choose the latest stable version (for example 17.x) and click the Windows x86-64 download. Save it to E:\Tools\Installers.
+
+If the version list shows a mix of numbers, pick the highest one that is not marked beta.
+
+Step 2: Run the installer
+
+Double-click the file and approve the prompt. Then:
+
+#	Screen	What to do
+1	Welcome	Click Next
+2	Installation Directory	Click in the box, press Ctrl+A, type E:\Tools\PostgreSQL\17 (use your version number if it isn't 17), click Next
+3	Select Components	Tick PostgreSQL Server, pgAdmin 4 and Command Line Tools. Untick Stack Builder. Click Next
+4	Data Directory	Click in the box, press Ctrl+A, type E:\Tools\PostgreSQL\17\data, click Next
+5	Password	Choose a password for the postgres user and write it down on paper. Click Next
+6	Port	Keep 5432, click Next
+7	Locale	Keep the default, click Next
+8	Summary	Check the directories, click Next, then Next again to install
+
+2.1 Wait for the install. It takes a few minutes.
+
+2.2 On the last screen, untick Stack Builder if it is ticked, then click Finish.
+
+Step 3: Add psql to PATH
+
+This lets the terminal find the psql command.
+
+3.1 Press the Windows key, type environment variables, and open Edit the system environment variables.
+
+3.2 Click Environment Variables...
+
+3.3 Under System variables, select Path and click Edit...
+
+3.4 Click New and type:
+
+E:\Tools\PostgreSQL\17\bin
+
+Use your version number in place of 17.
+
+3.5 Click OK on all three windows.
+
+Step 4: Verify
+
+4.1 Close all Command Prompt windows and open a new one.
+
+4.2 Run:
+
+psql --version
+
+Check: it prints psql (PostgreSQL) 17.x.
+
+4.3 Press the Windows key, type pgAdmin 4, and open it. Enter your password if it asks for one (it may ask for a master password first; set one and write it down too).
+
+4.4 In the left panel, expand Servers, then click PostgreSQL 17, and enter the postgres password.
+
+Check: the server connects and you see Databases with a postgres entry underneath.
+
+Stop here
+
+Send me:
+
+The output of psql --version.
+Whether pgAdmin opened and connected.
+The folder name inside E:\Tools\PostgreSQL if it isn't 17.
+
+
+
+Path setting
+
+
+1. In the lower box (System variables), click the row Path once to select it.
+
+2. Click Edit... (the highlighted button under that box). A new "Edit environment variable" window opens with a list of paths.
+
+3. Click New on the right. A blank line appears at the bottom of the list.
+
+4. Type exactly:
+
+E:\Tools\PostgreSQL\bin
+
+Press Enter.
+
+5. Click OK in that window.
+
+6. Click OK in the Environment Variables window.
+
+7. Click OK in the System Properties window.
+
+
+
+
+
+
+
+
+
+Step 1: Check that pgAdmin connects
+
+1.1 Press the Windows key, type pgAdmin 4, and open it. It can take about a minute the first time.
+
+1.2 If it asks for a master password, set one and write it down. It is separate from the postgres password.
+
+1.3 In the left panel, expand Servers, then click PostgreSQL 19. Enter your postgres password and click OK.
+
+Check: it connects, and you see Databases with postgres under it.
+
+Step 2: Check the server from the terminal
+
+In your Command Prompt, run:
+
+psql -U postgres -c "SELECT version();"
+
+Enter your postgres password when asked. Typing is invisible, which is normal.
+
+Check: it prints one row starting with PostgreSQL 19.0.
+
+
+
+
+
+Output like this 
+
+C:\Users\prave>psql -U postgres -c "SELECT version();"
+Password for user postgres:
+
+                                 version
+-------------------------------------------------------------------------
+ PostgreSQL 19.0 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit
+(1 row)
+
+	
